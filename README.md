@@ -14,6 +14,8 @@ Name                                                  | Size     | Heap  | Inlin
 [`ecow`](https://crates.io/crates/ecow)               | 16 bytes | **Y** | 15 bytes | N              | **Y**   | **Y** (miri) | O(1) clone unless mutated, Space optimized for `Option<_>`
 [`flexstr`](https://crates.io/crates/flexstr)         | 24 bytes | **Y** | 22 bytes | **Y**          | N       | **Y** (miri) | O(1) clone
 [`hipstr`](https://crates.io/crates/hipstr)           | 24 bytes | **Y** | 23 bytes | **Y**          | **Y**   | **Y** (miri) | O(1) clone, O(1) substring
+[`hipstr::SmallStr`](https://crates.io/crates/hipstr) | 16 bytes | **Y** | 15 bytes | **Y**          | **Y**   | **Y** (miri) | O(1) clone, Space optimized for `Option<_>`
+[`hipstr::TinyStr`](https://crates.io/crates/hipstr)  | 8 bytes  | **Y** | 7 bytes  | N              | **Y**   | **Y** (miri) | O(1) clone, Space optimized for `Option<_>`
 [`imstr`](https://crates.io/crates/imstr)             | 24 bytes | ?     | ?        | ?              | ?       | ?  | ?
 [`kstring`](https://crates.io/crates/kstring)         | 24 bytes | **Y** | 15 bytes | **Y**          | N       | Optional (miri, proptest)  | Optional O(1) clone, optional 22 byte small string, Ref/Cow API for preserving `&'static str`
 [`lean_string`](https://crates.io/crates/lean_string) | 16 bytes | **Y** | 16 bytes | **Y**          | **Y**   | **Y** (miri, proptest)  | O(1) clone unless mutated, Space optimized for `Option<_>`

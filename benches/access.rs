@@ -73,6 +73,24 @@ fn bench_access(c: &mut Criterion) {
             let uut = std::hint::black_box(uut);
             b.iter(|| uut.is_empty())
         });
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::SmallStr::from", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::SmallStr::from(*fixture);
+                let uut = std::hint::black_box(uut);
+                b.iter(|| uut.is_empty())
+            },
+        );
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::TinyStr::from", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::TinyStr::from(*fixture);
+                let uut = std::hint::black_box(uut);
+                b.iter(|| uut.is_empty())
+            },
+        );
         group.bench_with_input(BenchmarkId::new("ImString::from", len), &len, |b, _| {
             let uut = imstr::ImString::from(*fixture);
             let uut = std::hint::black_box(uut);
@@ -157,6 +175,15 @@ fn bench_access_static(c: &mut Criterion) {
             &len,
             |b, _| {
                 let uut = hipstr::HipStr::borrowed(*fixture);
+                let uut = std::hint::black_box(uut);
+                b.iter(|| uut.is_empty())
+            },
+        );
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::SmallStr::borrowed", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::SmallStr::borrowed(*fixture);
                 let uut = std::hint::black_box(uut);
                 b.iter(|| uut.is_empty())
             },

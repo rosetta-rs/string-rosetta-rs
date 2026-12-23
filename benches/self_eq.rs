@@ -94,6 +94,28 @@ fn bench_self_eq(c: &mut Criterion) {
             let copy = std::hint::black_box(copy);
             b.iter(|| uut == copy)
         });
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::SmallStr::from", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::SmallStr::from(*fixture);
+                let uut = std::hint::black_box(uut);
+                let copy = uut.clone();
+                let copy = std::hint::black_box(copy);
+                b.iter(|| uut == copy)
+            },
+        );
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::TinyStr::from", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::TinyStr::from(*fixture);
+                let uut = std::hint::black_box(uut);
+                let copy = uut.clone();
+                let copy = std::hint::black_box(copy);
+                b.iter(|| uut == copy)
+            },
+        );
         group.bench_with_input(BenchmarkId::new("ImString::from", len), &len, |b, _| {
             let uut = imstr::ImString::from(*fixture);
             let uut = std::hint::black_box(uut);
@@ -196,6 +218,17 @@ fn bench_self_eq_static(c: &mut Criterion) {
             &len,
             |b, _| {
                 let uut = hipstr::HipStr::borrowed(*fixture);
+                let uut = std::hint::black_box(uut);
+                let copy = uut.clone();
+                let copy = std::hint::black_box(copy);
+                b.iter(|| uut == copy)
+            },
+        );
+        group.bench_with_input(
+            BenchmarkId::new("hipstr::SmallStr::borrowed", len),
+            &len,
+            |b, _| {
+                let uut = hipstr::SmallStr::borrowed(*fixture);
                 let uut = std::hint::black_box(uut);
                 let copy = uut.clone();
                 let copy = std::hint::black_box(copy);
