@@ -21,6 +21,14 @@ fn main() {
         std::mem::size_of::<flexstr::SharedStr>()
     );
     println!("HipStr {} bytes", std::mem::size_of::<hipstr::HipStr>());
+    println!(
+        "hipstr::SmallStr {} bytes",
+        std::mem::size_of::<hipstr::SmallStr>()
+    );
+    println!(
+        "hipstr::TinyStr {} bytes",
+        std::mem::size_of::<hipstr::TinyStr>()
+    );
     println!("ImString {} bytes", std::mem::size_of::<imstr::ImString>());
     println!("KString {} bytes", std::mem::size_of::<kstring::KString>());
     println!(

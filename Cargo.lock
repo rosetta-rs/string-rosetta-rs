@@ -308,9 +308,9 @@ dependencies = [
 
 [[package]]
 name = "hipstr"
-version = "0.9.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "182f4fd0b3a66a92129a2f10cb9bbab7f042b11b1d60aa29658adcdda9456c53"
+checksum = "6db31da2f8991fbfe8dcfc91dfe96677b2b20357180e1b7dc09fe774615f88cc"
 dependencies = [
  "const-default",
  "serde",
